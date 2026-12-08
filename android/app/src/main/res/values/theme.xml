@@ -1,0 +1,15 @@
+<resources>
+    <color name="forest">#055535</color>
+    <color name="cream">#F5F5DD</color>
+    <style name="CampusTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/forest</item>
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:statusBarColor">@color/forest</item>
+        <item name="android:navigationBarColor">@color/forest</item>
+        <item name="android:alertDialogTheme">@style/CampusDialog</item>
+    </style>
+    <style name="CampusDialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/forest</item>
+        <item name="android:colorBackground">@color/cream</item>
+    </style>
+</resources>

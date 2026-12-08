@@ -6,7 +6,7 @@ import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
         server = getPreferences(MODE_PRIVATE).getString("server", PREVIEW);
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setBackgroundColor(Color.rgb(17, 19, 17));
+        layout.setBackgroundColor(getColor(R.color.forest));
         layout.setOnApplyWindowInsetsListener((view, insets) -> {
             view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
                     insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
@@ -41,9 +41,12 @@ public class MainActivity extends Activity {
         });
         connection = new Button(this);
         connection.setAllCaps(false);
+        connection.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.forest)));
+        connection.setTextColor(getColor(R.color.cream));
         connection.setOnClickListener(v -> configure());
         layout.addView(connection);
         web = new WebView(this);
+        web.setBackgroundColor(getColor(R.color.cream));
         layout.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(layout);
         WebSettings settings = web.getSettings();

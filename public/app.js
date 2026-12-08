@@ -280,12 +280,12 @@ function radar() {
   const x = width * .57;
   const y = height * .52;
   const radius = Math.min(width, height) * .39;
-  ctx.strokeStyle = '#2b3724';
+  ctx.strokeStyle = '#28694b';
   ctx.beginPath();
   for (let i = 0; i < width; i += 16) { ctx.moveTo(i, 0); ctx.lineTo(i, height); }
   for (let i = 0; i < height; i += 16) { ctx.moveTo(0, i); ctx.lineTo(width, i); }
   ctx.stroke();
-  ctx.strokeStyle = '#587040';
+  ctx.strokeStyle = '#83aa8f';
   for (const size of [.25, .5, .75, 1]) {
     ctx.beginPath(); ctx.arc(x, y, radius * size, 0, Math.PI * 2); ctx.stroke();
   }
@@ -294,15 +294,15 @@ function radar() {
   ctx.moveTo(x, y - radius * 1.15); ctx.lineTo(x, y + radius * 1.15);
   ctx.stroke();
   const sweep = ctx.createConicGradient(-1.23, x, y);
-  sweep.addColorStop(0, '#a7f82f00');
-  sweep.addColorStop(.82, '#a7f82f00');
-  sweep.addColorStop(1, '#a7f82f55');
+  sweep.addColorStop(0, '#f5f5dd00');
+  sweep.addColorStop(.82, '#f5f5dd00');
+  sweep.addColorStop(1, '#f5f5dd55');
   ctx.fillStyle = sweep;
   ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
   for (const [dx, dy] of [[.35, -.48], [-.55, -.12], [.29, .52]]) {
-    ctx.fillStyle = '#dfff46';
+    ctx.fillStyle = '#f5f5dd';
     ctx.fillRect(x + dx * radius - 2, y + dy * radius - 2, 5, 5);
-    ctx.strokeStyle = '#9ab938';
+    ctx.strokeStyle = '#c7d9ba';
     ctx.strokeRect(x + dx * radius - 7, y + dy * radius - 7, 15, 15);
   }
 }
