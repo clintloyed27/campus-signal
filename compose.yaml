@@ -1,0 +1,17 @@
+services:
+  campus-signal:
+    image: ${CAMPUS_IMAGE:?Set CAMPUS_IMAGE}
+    restart: unless-stopped
+    env_file: /data/apps/campus-signal/runtime.env
+    volumes:
+      - /data/apps/campus-signal/storage:/data
+    networks:
+      - tunnel
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  tunnel:
+    external: true
+    name: network_tunnel-net

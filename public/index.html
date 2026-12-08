@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111311">
+<title>Campus Signal — Damage Reporting</title>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="mast">
+  <a class="wordmark" href="#report"><span class="logo" aria-hidden="true">⌖</span> CAMPUS<span class="accent">SIGNAL</span></a>
+  <nav aria-label="Main navigation"><a id="report-tab" href="#report">Report damage</a><a id="admin-tab" href="#staff">Staff console</a></nav>
+</header>
+<main>
+<section id="report">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><i></i> CAMPUS FACILITIES</p>
+      <h1>Spot damage.<br><em>Send a signal.</em></h1>
+      <p class="intro">A scuffed wall, a cracked tile, a busted sign. Send a photo and pin down where it happened.</p>
+    </div>
+    <div class="radar" aria-hidden="true">
+      <canvas id="radar"></canvas>
+      <span class="radar-label">⌖ &nbsp; CAMPUS SURVEY</span>
+      <span class="radar-caption">PHOTO EVIDENCE / LOCATION</span>
+    </div>
+  </div>
+  <form id="report-form" class="report-grid">
+    <section class="panel">
+      <div class="panel-head"><span class="index">01</span><h2>Photo evidence</h2></div>
+      <label class="capture" id="drop">
+        <input type="file" id="camera" accept="image/*" capture="environment" aria-label="Take or choose a damage photo">
+        <img id="preview" alt="Damage photo preview" hidden>
+        <span id="capture-hint"><span class="target" aria-hidden="true">⌖</span><strong>Take a photo</strong><small>Tap to open your camera</small></span>
+      </label>
+      <div class="photo-footer"><label class="file-button">Browse files<input type="file" id="browse" accept="image/*" aria-label="Browse for a damage photo"></label><span id="photo-name">JPEG, PNG or WebP</span></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><span class="index">02</span><h2>Damage details</h2></div>
+      <div class="field-grid">
+        <label>Campus area<select name="area" required><option value="">Select an area</option><option>Academic Block</option><option>Library</option><option>Student Commons</option><option>Sports Complex</option><option>Other</option></select></label>
+        <label>Damage type<select name="category" required><option value="">Select a type</option><option>Wall &amp; paint</option><option>Furniture</option><option>Flooring</option><option>Fixtures</option><option>Signage</option><option>Other</option></select></label>
+      </div>
+      <label>Exact location <input name="location" placeholder="e.g. Block B, floor 2, outside room 204" minlength="3" maxlength="160" required></label>
+      <button class="location-button" type="button" id="gps">⌖ &nbsp; Add my GPS location</button>
+      <p class="feedback" id="gps-status" role="status"></p>
+      <label>Notes <span class="optional">optional</span><textarea name="note" rows="2" maxlength="1000" placeholder="Anything else the facilities team should know?"></textarea></label>
+      <button class="primary" type="submit">Send damage report</button>
+      <p class="feedback" id="report-status" role="status"></p>
+    </section>
+  </form>
+</section>
+<section id="staff" hidden>
+  <div id="auth-wrap" class="auth-wrap">
+    <p class="eyebrow"><i></i> FACILITIES ACCESS</p>
+    <h1>Staff <em>console.</em></h1>
+    <form id="auth-form" class="panel">
+      <h2 id="auth-title">Sign in</h2>
+      <label>Staff email<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+      <label id="invite-field" hidden>Staff invitation code<input name="invite" maxlength="256" autocomplete="off" disabled></label>
+      <button type="submit" class="primary" id="auth-submit">Sign in</button>
+      <button type="button" class="text-button" id="toggle-auth">Create a staff account</button>
+      <p class="feedback" id="auth-status" role="status"></p>
+    </form>
+  </div>
+  <div id="dashboard" hidden>
+    <div class="dashboard-head">
+      <div><p id="connection" class="eyebrow" role="status">CONNECTING</p><h1>Damage <em>feed.</em></h1></div>
+      <div class="account"><span id="staff-email"></span><button type="button" class="text-button" id="logout">Sign out</button></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="filters"><h2>Campus reports</h2><div><label>Area<select id="area-filter"><option value="">All campus areas</option></select></label><label>Status<select id="status-filter"><option value="">All statuses</option><option>New</option><option>In progress</option><option>Resolved</option></select></label></div></div>
+    <p id="dash-status" class="feedback" role="status"></p>
+    <div id="feed" class="feed"></div>
+  </div>
+</section>
+</main>
+<footer><span>⌖ &nbsp; CAMPUS SIGNAL</span><span>Campus facilities reporting</span></footer>
+</body>
+</html>
