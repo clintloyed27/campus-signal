@@ -27,3 +27,11 @@ The supplied Jenkinsfile is designed for a dedicated Gitea repository and Jenkin
 ## Data layout
 
 Reports, image bytes, staff accounts and sessions persist in one SQLite database at `/data/apps/campus-signal/storage/campus.sqlite` on PC3. An image and its report are committed in the same database transaction. PC4’s existing PostgreSQL remains available for other workloads. Campus Signal currently runs as one application instance with one physical data copy. For backups use SQLite’s online backup command or stop the app before copying its storage directory. Retain backups on separate data-center storage.
+
+## Android APK
+
+Install `releases/Campus-Signal-debug.apk` on Android 8.0 or newer. Open the file on the phone and follow Android’s installation prompt. This APK is signed for development and sideloading.
+
+The app opens with a local preview of the reporter screen. Tap **Connect campus server** and enter the HTTPS origin assigned to the deployed Campus Signal service. The Android app then loads the live reporter and staff screens. Camera capture, the system image picker and optional approximate location are available. Reports and staff sign-in require a reachable server.
+
+To rebuild, open the `android` directory in Android Studio, or run `./gradlew :app:assembleDebug` from that directory with Android SDK 36 and JDK 17 or newer installed. The generated APK is in `android/app/build/outputs/apk/debug/`. Android requires the same signing key for in-place updates.

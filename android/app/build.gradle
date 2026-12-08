@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application' version '8.11.0'
+}
+
+android {
+    namespace 'com.campussignal.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.campussignal.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets.main.assets.srcDirs = ['../../public']
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+}

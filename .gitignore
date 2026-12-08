@@ -1,3 +1,9 @@
 /data/
 .env
 *.sqlite*
+/android/.gradle/
+/android/.idea/
+/android/local.properties
+/android/**/build/
+*.keystore
+*.jks
